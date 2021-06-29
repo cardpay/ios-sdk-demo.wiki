@@ -1,0 +1,38 @@
+## General
+
+At the moment, the design system is implemented as a theme. You can use a standard theme or configure your own. Find a table with existing fields below.
+
+## Theme
+
+|Field|Component|
+|---|---|
+|navigationStyle|NavigationBarStyle|
+|mainButtonStyle|MainButtonStyle|
+|viewControllerStyle|ViewControllerStyle|
+
+
+## Components
+
+### NavigationBarStyle
+
+|Field|Data Type|Comment|
+|---|---|---|
+|bar|**Bar**<ul><li>largeNavBar</li><li>small</li><li>smallTranslucent</li></ul>|Style of UINavigationBar|
+|statusBarStyle|**UIStatusBarStyle**<ul><li>default &mdash; A dark status bar, intended for use on light backgrounds</li><li>lightContent &mdash; A light status bar, intended for use on dark backgrounds</li><li>darkContent &mdash; A dark status bar, intended for use on light backgrounds</li></ul>|The style of the device’s status bar|
+|navigationBar|**Color**<ul><li>light</li><li>dark</li><li>transparentDark</li><li>transparentLight</li><li>custome (title, barTint, backgroundImage, background)</li></ul>|Theme of NavigationBar|
+|tintColor|RGB color|Tint color of UINavigationBar|
+
+### MainButtonStyle
+
+|Field|Data Type|Comment|
+|---|---|---|
+|cornerRadius|Float|Rounding radius of view|
+|titleColor|RGB color|Button text color|
+|backgroundColor|**Color**<ul><li>normal (RGB color)</li><li>disabled (RGB color)</li></ul>|Button background color|
+
+
+### ViewControllerStyle
+
+|Field|Data Type|Comment|
+|---|---|---|
+|backgroundColor|RGB color|View background color|
