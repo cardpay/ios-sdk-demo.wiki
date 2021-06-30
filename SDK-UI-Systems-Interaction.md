@@ -13,7 +13,7 @@ If you are implementing SDK UI (SDK UI contains SDK Core) then you need to do fo
 |5|HostApp sends request to MerchantServer to create a payment.|
 |6|MerchantServer creates a payment record and unique order id (aka merchantOrderId).|
 |7|MerchantServer responds to HostApp with generated merchantOrderId.|
-|8|HostApp calls bind(mobileToken) method of the mobile SDK.|
+|8|HostApp calls bind method of the mobile SDK.|
 |9|Customer fills in card data in card data form (SDK manages the screen).|
 |10|Mobile SDK sends request with customer data, card data, mobile token to UnlimintServer to bind a card.|
 |11, 15|(11) If 3DS verification is required, UnlimintServer sends a card binding response with transaction id and redirect URL (for 3DS verification) to the mobile SDK.<br>(15) Otherwise UnlimintServer sends a card binding response with transaction id.|
@@ -31,7 +31,7 @@ If you are implementing SDK UI (SDK UI contains SDK Core) then you need to do fo
 |Step|Requirement text|
 |---|---|
 |1-7|Similar to the binding scenario.|
-|8|HostApp calls payment(mobileToken) method of the mobile SDK and transmits a list of required payment methods. If paymentWithToken is in this list, then cardTokens and masked PANs should be transmitted too.|
+|8|HostApp calls payment method of the mobile SDK and transmits a list of required payment methods. If paymentWithToken is in this list, then cardTokens and masked PANs should be transmitted too.|
 |9|Mobile SDK requests UnlimintServer for available payment methods. This request is called checkout.|
 |10|UnlimintServer responds with a list of available payment methods.|
 |11|Mobile SDK shows the intersection of required and available methods to the customer.<br>Possible scenarios:<br>- if there are several methods in this intersection, all those methods will be shown to the customer,<br>- if there is only one method in this intersection, customer payment data form will be shown to the customer,<br>- if there is only paymentWithToken in this intersection and there are several cardTokens, list of available cardTokens will be shown to the customer,<br>- if there is only paymentWithToken in this intersection and only one cardToken, pre-filled card data form will be shown to the customer,<br>- if intersection is empty, SDK will return an exception.|
