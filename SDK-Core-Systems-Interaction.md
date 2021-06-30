@@ -15,7 +15,7 @@ Please find SDK Core API Description in [Code Documentation](https://github.com/
 |6|MerchantServer creates a payment record and unique order id (aka merchantOrderId).|
 |7|MerchantServer responds to HostApp with generated merchantOrderId.|
 |8|Customer fills in card data in card data form (HostApp manages the screen).|
-|9|HostApp calls bindCard(mobileToken, merchantOrderId) method of the mobile SDK Core.|
+|9|HostApp calls binding method of the mobile SDK Core.|
 |10|Mobile SDK Core sends a request with customer data, card data, mobile token, merchantOrderId to UnlimintServer to bind a card.|
 |11|UnlimintServer sends a card binding response with recurring id and redirect URL to the mobile SDK Core.|
 |12|Mobile SDK Core returns recurring id, redirect URL and last 4 digits of card PAN to the HostApp.|
@@ -33,7 +33,7 @@ Please find SDK Core API Description in [Code Documentation](https://github.com/
 |Step|Requirement text|
 |---|---|
 |1-4|Similar to the binding scenario.|
-|5|HostApp calls checkout(mobileToken) method of the mobile SDK Core and transmits a list of required payment methods.|
+|5|HostApp calls checkout method of the mobile SDK Core and transmits a list of required payment methods.|
 |6|Mobile SDK Core requests UnlimintServer for available payment methods.|
 |7|UnlimintServer responds with a list of available payment methods.|
 |8|Mobile SDk Core calculates intersection of required and available methods.<br>If intersection is empty, SDK will return an exception.|
@@ -47,7 +47,7 @@ Please find SDK Core API Description in [Code Documentation](https://github.com/
 |---|---|
 |1-7|Similar to the binding scenario.|
 |8|Customer fills in card data in card data form (HostApp manages the screen).<br>HostApp collects PAN, expiry date and cvc in case of new bank card. If payment with token is performed, customer submits cvc only.|
-|9|HostApp calls pay(mobileToken) from PaymentCardDomain of the mobile SDK Core.|
+|9|HostApp calls payment with bank card method of the mobile SDK Core.|
 |10|Mobile SDK Core sends request with customer data, card data, mobile token to UnlimintServer to make a payment.|
 |11|UnlimintServer sends a payment response with transaction id and redirect URL (for 3DS verification) to the mobile SDK Core.|
 |12|Mobile SDK Core returns transaction id, redirect URL and last 4 digits of card PAN to the HostApp.|
@@ -65,7 +65,7 @@ Please find SDK Core API Description in [Code Documentation](https://github.com/
 |---|---|
 |1-7|Similar to the binding scenario.|
 |8|Customer fills in email for PayPal in a form. HostApp collects it.|
-|9|HostApp calls pay(mobileToken) from PayPalDomain of the mobile SDK Core.|
+|9|HostApp calls payment with PayPal method of the mobile SDK Core.|
 |10|Mobile SDK Core sends request with customer data, email, mobile token to UnlimintServer to make a payment.|
 |11|UnlimintServer sends a payment response with transaction id and redirect URL to the mobile SDK Core.|
 |12|Mobile SDK Core returns transaction id, redirect URL to the HostApp.|
